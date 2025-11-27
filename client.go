@@ -20,6 +20,7 @@ type Client struct {
 	Interval time.Duration
 	Token    string
 	AppInfo  string
+	Pa       string
 }
 
 type AppInfo struct {
@@ -46,7 +47,7 @@ func NewRandomAppInfo() *AppInfo {
 	}
 }
 
-func NewClient(token string, interval int, appInfo *AppInfo) *Client {
+func NewClient(token string, interval int, appInfo *AppInfo, pa string) *Client {
 	if appInfo == nil {
 		appInfo = NewRandomAppInfo()
 	}
@@ -56,6 +57,7 @@ func NewClient(token string, interval int, appInfo *AppInfo) *Client {
 		Interval:     time.Duration(interval) * time.Millisecond,
 		Token:        token,
 		AppInfo:      JsonMarshal(*appInfo),
+		Pa:           pa,
 	}
 	return &c
 }
@@ -74,6 +76,8 @@ func (c *Client) doPocketRequest(req *http.Request) (*http.Response, error) {
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("token", c.Token)
 	req.Header.Set("appInfo", c.AppInfo)
+	req.Header.Set("User-Agent", "PocketFans201807/7.1.33 (iPhone; iOS 18.5; Scale/3.00)")
+	req.Header.Set("pa", c.Pa)
 	client := &http.Client{
 		Transport: &http.Transport{
 			TLSClientConfig: &tls.Config{InsecureSkipVerify: true},

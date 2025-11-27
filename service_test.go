@@ -14,7 +14,7 @@ func must2[T any](res T, err error) T {
 	return res
 }
 
-var testClient = NewClient(os.Getenv("POCKET_TOKEN"), 1000, nil)
+var testClient = NewClient(os.Getenv("POCKET_TOKEN"), 1000, nil, os.Getenv("POCKET_PA"))
 
 func TestValidateToken(t *testing.T) {
 	tests := []struct {
