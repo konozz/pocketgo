@@ -88,6 +88,17 @@ func (c *Client) GetHandshakeList(ticketId int) (HandshakeContent, error) {
 	return content, nil
 }
 
+func (c *Client) ReserveHandshakeEvent(eventId string, tpNum int) (ReservationSuccInfo, error) {
+	content, err := responseFormatter[ReservationSuccInfo]{c}.doRestWithResult("", "https://pocketapi.48.cn/netface/api/v1/user/reservation", map[string]any{
+		"eventId": eventId,
+		"tpNum":   tpNum,
+	})
+	if err != nil {
+		return ReservationSuccInfo{}, err
+	}
+	return content, nil
+}
+
 func GetShopLatency() (int, error) {
 	client := resty.New()
 	defer client.Close()

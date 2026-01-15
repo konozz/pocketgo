@@ -394,3 +394,10 @@ type HandshakeContent struct {
 	TicketTime int    `json:"ticketTime"`
 	TicketName string `json:"ticketName"`
 }
+
+type ReservationSuccInfo struct {
+	QueueNumber string `json:"queueNumber"`
+	Duration    int    `json:"duration"`
+	WaitTimeStr string `json:"waitTimeStr"`
+	QueueSize   string `json:"queueSize"`
+}

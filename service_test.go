@@ -7,13 +7,6 @@ import (
 	"testing"
 )
 
-func must2[T any](res T, err error) T {
-	if err != nil {
-		panic(err)
-	}
-	return res
-}
-
 var testClient = NewClient(os.Getenv("POCKET_TOKEN"), 1000, nil, os.Getenv("POCKET_PA"))
 
 func TestValidateToken(t *testing.T) {
@@ -209,6 +202,36 @@ func TestClient_GetHandshakeList(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			got, err := testClient.GetHandshakeList(tt.args.ticketId)
 			if !tt.wantErr(t, err, fmt.Sprintf("GetHandshakeList(%v)", tt.args.ticketId)) {
+				return
+			}
+			t.Log(JsonMarshalIndent(got))
+		})
+	}
+}
+
+func TestClient_ReserveHandshakeEvent(t *testing.T) {
+	type args struct {
+		eventId string
+		tpNum   int
+	}
+	tests := []struct {
+		name    string
+		args    args
+		wantErr assert.ErrorAssertionFunc
+	}{
+		{
+			name: "normal",
+			args: args{
+				eventId: "1707",
+				tpNum:   1,
+			},
+			wantErr: assert.NoError,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := testClient.ReserveHandshakeEvent(tt.args.eventId, tt.args.tpNum)
+			if !tt.wantErr(t, err, fmt.Sprintf("ReserveHandshakeEvent(%v, %v)", tt.args.eventId, tt.args.tpNum)) {
 				return
 			}
 			t.Log(JsonMarshalIndent(got))
