@@ -239,6 +239,34 @@ func TestClient_ReserveHandshakeEvent(t *testing.T) {
 	}
 }
 
+func TestClient_CancelHandshakeReservation(t *testing.T) {
+	type args struct {
+		eventId string
+	}
+	tests := []struct {
+		name    string
+		args    args
+		wantErr assert.ErrorAssertionFunc
+	}{
+		{
+			name: "normal",
+			args: args{
+				eventId: "3261",
+			},
+			wantErr: assert.NoError,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			err := testClient.CancelHandshakeReservation(tt.args.eventId)
+			if !tt.wantErr(t, err, fmt.Sprintf("CancelHandshakeReservation(%v)", tt.args.eventId)) {
+				return
+			}
+			t.Log("CancelHandshakeReservation succeeded")
+		})
+	}
+}
+
 func TestGetShopLatency(t *testing.T) {
 	latency, err := GetShopLatency()
 	if err != nil {
