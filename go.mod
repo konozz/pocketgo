@@ -1,4 +1,4 @@
-module github.com/zyfy29/pocketgo
+module github.com/konozz/pocketgo
 
 go 1.23
 
